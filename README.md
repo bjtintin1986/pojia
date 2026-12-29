@@ -37,7 +37,7 @@
 
 ## 一、直接下载
 
-### v1.2.1（当前版）
+### v1.3.2（当前版）
 
 **下载页**：<https://github.com/bjtintin1986/pojia/releases/latest>
 
@@ -52,7 +52,7 @@
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-期望值：`4b4fade8292503cf84f8e2ff048540bb2102908885d11f7a1c1d9c95f2fc5b36`
+期望值：`ee297c15ec921bb1a9a8938703b63a084776a6b09fe156d22b74a6156ffc4a22`
 
 ## 二、这是什么
 
