@@ -52,7 +52,7 @@
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-期望值：`c3577c1d2454c03713cc50ce48b303cc320d066fc606130bee9cefa44de292d3`
+期望值：`4b4fade8292503cf84f8e2ff048540bb2102908885d11f7a1c1d9c95f2fc5b36`
 
 ## 二、这是什么
 
