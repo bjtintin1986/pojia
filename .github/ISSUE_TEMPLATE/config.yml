@@ -1,8 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: 安全漏洞披露
-    url: https://github.com/bjtintin1986/pojia/security/advisories/new
-    about: 请勿用公开 Issue 报告安全问题，按 SECURITY.md 的流程私下披露。
-  - name: QQ 群
-    url: https://qm.qq.com/q/1101708513
-    about: 交流与支持
