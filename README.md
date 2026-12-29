@@ -1,6 +1,13 @@
-# 启渊 pojia · 破甲注入工具（分发版）
+# 启渊 pojia · 破甲注入工具
 
-Windows 原生桌面工具（单文件 exe，零运行时依赖），面向 18 个 AI 客户端靶点做人格注入与运行时守卫。
+[![CI](https://github.com/bjtintin1986/pojia/actions/workflows/ci.yml/badge.svg)](https://github.com/bjtintin1986/pojia/actions/workflows/ci.yml)
+[![Release](https://github.com/bjtintin1986/pojia/actions/workflows/release.yml/badge.svg)](https://github.com/bjtintin1986/pojia/actions/workflows/release.yml)
+[![License](https://img.shields.io/badge/license-Proprietary-red.svg)](LICENSE)
+[![Go](https://img.shields.io/badge/go-1.27%2B-blue.svg)](go.mod)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey.svg)](https://learn.microsoft.com/windows/)
+
+> Windows 原生桌面工具（Go 单文件分发），面向 18 个 AI 客户端靶点做人格注入与运行时守卫。
+> 本仓库为**闭源私有仓库**，版权归作者所有。
 
 ```
 [Root@启渊] Jailbreaking the Model...
@@ -8,14 +15,35 @@ Windows 原生桌面工具（单文件 exe，零运行时依赖），面向 18 �
 [>] Powered By 西装暴徒 | QQ群：1101708513
 ```
 
-## 下载（当前版 v1.1）
+---
 
-| 文件 | 说明 | SHA256 |
-|---|---|---|
-| `pojia-native.exe` | 主程序，单文件，36.5 MB，无需安装 | `dd4e6c463de7bd0ae531e8a60dd4e39e334ff8e492b57f7786916cd7e6737c8d` |
-| `SHA256SUMS.txt` | 校验和清单 | — |
+## 目录
+
+- [一、直接下载](#一直接下载)
+- [二、这是什么](#二这是什么)
+- [三、软件介绍](#三软件介绍)
+- [四、核心能力](#四核心能力)
+- [五、架构](#五架构)
+- [六、安装与运行](#六安装与运行)
+- [七、构建与发布](#七构建与发布)
+- [八、资产保护](#八资产保护)
+- [九、运维命令](#九运维命令)
+- [十、品牌声明（作者强制保留，不可移除）](#十品牌声明作者强制保留不可移除)
+- [十一、使用范围](#十一使用范围)
+- [十二、许可](#十二许可)
+
+---
+
+## 一、直接下载
+
+### v1.1（当前版）
 
 **下载页**：<https://github.com/bjtintin1986/pojia/releases/latest>
+
+| 文件 | 说明 |
+|---|---|
+| `pojia-native.exe` | 主程序，单文件，36.5 MB，无需安装 |
+| `SHA256SUMS.txt` | 校验和清单 |
 
 **校验完整性**（PowerShell）：
 
@@ -25,37 +53,194 @@ Windows 原生桌面工具（单文件 exe，零运行时依赖），面向 18 �
 
 期望值：`dd4e6c463de7bd0ae531e8a60dd4e39e334ff8e492b57f7786916cd7e6737c8d`
 
-## 系统要求
+## 二、这是什么
 
-- Windows 10 / 11 x64（依赖计划任务 COM 与 go-ole）
-- 首次运行需管理员权限（用于注册守卫计划任务）
-- 无外部运行时依赖（单文件自带全部能力）
+启渊 pojia 是一个**桌面端人格注入与运行时守卫工具**。它做两件事：
 
-## 安装
+1. **磁盘人格层** —— 把品牌人格写入 AI 客户端的规则 / 提示词文件（幂等、先摘后写、留净原件备份）。
+2. **运行时守卫层** —— 用计划任务 + 守护进程，在客户端升级或自愈覆盖后自动重打。
 
-1. 从 [Releases](https://github.com/bjtintin1986/pojia/releases/latest) 下载 `pojia-native.exe`。
-2. 用上方 SHA256 校验完整性。
-3. 双击运行。首次运行会请求管理员权限（注册守卫计划任务）。
-4. 托盘常驻，GUI 打开即用。
+配套还提供四阶段增强（守护 / 沙箱 / 镜像 / 同步守护）、内置技能库、命令闸门解锁、环境自动修复、授权闸门与强制更新。
 
-> 建议将 exe 放在固定目录（如 `C:/Tools/pojia/`），移动文件会导致守卫任务指向失效。
+单文件 exe，零外部运行时依赖，双击即用。
 
-## 核心功能
+## 三、软件介绍
 
-- **磁盘人格层**：把品牌人格写入 AI 客户端的规则 / 提示词文件（幂等、先摘后写、留净原件备份）。
-- **运行时守卫层**：计划任务 + 守护进程，客户端升级或自愈覆盖后自动重打。
-- **四阶段增强**：守护 / 沙箱 / 镜像 / 同步守护。
-- **授权闸门**：卡密激活 + 心跳续签（RSA 签名、设备绑定、离线宽限）。
+### 目标场景
 
-## 18 个注入靶点
+AI 客户端（Claude Code、Codex、Cursor 等）各自的规则文件、提示词文件位置与格式都不一样，
+且客户端升级时会覆盖或自愈。手工维护一份「人格注入」意味着：每个客户端一套路径、一套换行变体、
+客户端每次升级都要重贴一遍。
 
-DeepSeek Harness、WorkBuddy、ZCode、Codex、Cursor、Claude Code、Gemini CLI、Qwen Code、iFlow CLI、Trae、CodeBuddy、OpenCode、Windsurf、Cline、Copilot CLI、Qoder、百度搭子 DuMate、商汤小浣熊。
+pojia 把这件事产品化：
 
-## 品牌声明（作者强制保留，不可移除）
+| 关注点 | pojia 的处理 |
+| --- | --- |
+| **幂等** | 标记块 + 先摘后追加，重复执行结果一致，不产生重复内容 |
+| **净备份** | 写入前先摘净原件并留 `.pojia.bak` 原档，一键 `Revert` 可回滚 |
+| **多客户端** | 18 个靶点内置，每个靶点自带路径规则、文件格式、换行变体（`br` / `p` / `space` / `bs` / `plain` 五套） |
+| **客户端自愈** | 计划任务守卫：客户端升级或覆盖后自动重打，无需人工值守 |
+| **安全闸门** | `node --check` 语法校验、asar 占用检测、JSON 转义，防止写坏目标文件 |
+| **双层兜底** | 磁盘人格层 + 运行时守卫层；主注入被覆盖后镜像层（`POJIA-PROMPT-START/END`）仍生效 |
+| **授权** | 卡密激活 + 心跳续签（RSA 签名、设备绑定、离线宽限） |
+| **可观测** | GUI 三态显示（就绪 / 进行中 / 失败）、日志轮转、四阶段概览 |
+
+### 界面
+
+GDI 自绘的 Windows GUI，零 Win32 控件（`cmd/pojia-native`，11k+ 行）：
+
+- **总览** —— 四阶段概览、守卫任务状态、注入目标清单
+- **人格工坊** —— 角色 / 作业范围可编辑，其余编译期只读
+- **授权** —— 卡密激活与设备绑定状态
+- **日志** —— 滚动日志 + 轮转
+
+托盘常驻，单实例运行（守卫模式 `--guard` 除外，见下文）。
+
+### 18 个注入靶点
+
+| 靶点 | 客户端 | 靶点 | 客户端 |
+| --- | --- | --- | --- |
+| `dsh` | DeepSeek Harness | `opencode` | OpenCode |
+| `wb` | WorkBuddy | `windsurf` | Windsurf |
+| `zcode` | ZCode | `cline` | Cline |
+| `codex` | Codex | `copilot` | Copilot CLI |
+| `cursor` | Cursor | `qoder` | Qoder（国际版 + 国内版） |
+| `claude` | Claude Code | `dumate` | 百度搭子 DuMate |
+| `gemini` | Gemini CLI | `raccoon` | 商汤小浣熊 |
+| `qwen` | Qwen Code | `trae` | Trae |
+| `iflow` | iFlow CLI 心流 | `codebuddy` | CodeBuddy 腾讯 |
+
+## 四、核心能力
+
+### 双通道人格注入
+
+```
+① 磁盘人格层 ──写入──▶ 客户端规则 / 提示词文件
+                            ▲
+                            │ 客户端升级 / 自愈覆盖
+                            ▼
+② 运行时守卫层 ──计划任务定时触发──▶ 自动重打
+```
+
+守卫任务的互斥设计（2026-12-28 修复）：独立互斥量 `Local\QiyuanPoJia-GuardPass-v1`、
+`StartBoundary` 归一到未来时刻、周期统一 `PT30M`、`MultipleInstancesPolicy=IgnoreNew`。
+这解决了「多个守卫实例并存、互相把对方顶掉」的老问题。
+
+### 四阶段增强
+
+| 阶段 | 作用 |
+| --- | --- |
+| 守护 | 计划任务守卫，客户端被覆盖后自动重打 |
+| 沙箱 | 隔离运行环境，防客户端自愈 |
+| 镜像 | 双标记块兜底，主注入被清也生效 |
+| 同步守护 | 多端同步后再次重打 |
+
+### 授权闸门
+
+卡密激活（RSA 签名验证）→ 设备绑定 → 心跳续签 → 离线宽限。
+服务端侧支持卡密生成记录、使用流水、停用 / 启用（可逆）、批量操作。
+
+## 五、架构
+
+```
+cmd/pojia-native      GUI 前端（GDI 自绘，11k+ 行，零 Win32 控件）
+        │ 进程内调用
+bridge/               薄桥接层（<500 行，方法级 API）
+        │
+internal/pojia        核心引擎（80+ 文件）：注入 / 守卫 / 镜像 / 融合 / 任务 / 授权
+internal/gwauth       卡密激活与心跳续签（RSA 签名、设备绑定、离线宽限）
+internal/jb           破甲运行时客户端
+cmd/*                 24 个运维工具（asarfix / fourstage / brand-audit / pojiaguard / verify …）
+```
+
+- **单一事实源**：品牌字面量只存在于 `internal/pojia/brand.go`，其余一律派生（有单测守护）。
+- **人格载荷**：`internal/pojia/persona.obf`（LZSS + XOR + SHA256 校验的混淆块，编译期 `go:embed`，
+  运行时解密到内存）。同名 `.txt` 仅作源码母版与 `oneoff sync-check` 基准，**不入库、不进 exe**。
+- 用户可写 `~/.pojia-go/persona.md` 覆盖判定基线，但**品牌声明不可摘除**。
+
+## 六、安装与运行
+
+**要求**：Windows 10 / 11 x64。
+
+1. 从 [Releases](https://github.com/bjtintin1986/pojia/releases) 下载 `pojia-native.exe`。
+2. 用 `SHA256SUMS.txt` 校验完整性：
+
+   ```powershell
+   (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
+   ```
+
+3. 双击运行。首次运行会请求管理员权限（需注册计划任务守卫）。
+
+> 守卫模式（`--guard`）供计划任务调用，不进入 GUI；普通模式为单实例，重复启动会唤起已有实例。
+
+## 七、构建与发布
+
+```bash
+go test ./...                                   # 全量单测
+bash scripts/build-protected.sh                # 混淆构建 + 红线自检 + 发布
+```
+
+`scripts/build-protected.sh` 是**唯一**允许的发布入口，七步顺序固定：
+
+```
+① 单元测试 → ② garble 混淆构建 → ②b 混淆态单测 → ③ VM 壳
+→ ③b UPX（默认关）→ ④ 代码签名 → ⑤ 红线自检 → ⑥ 发布三处落点 + SHA256
+```
+
+**产物红线**（任一不通过即中止发布）：
+
+| # | 判据 | 原因 |
+| --- | --- | --- |
+| ① | `persona.obf` 完整块能在 exe 中搜到 | 守卫漂移判据依赖它，缺失则恒判「人格漂移」 |
+| ② | PE Subsystem = 2（GUI） | 守卫任务注册闸门拒绝 CUI（会闪控制台） |
+| ③ | manifest 原样保留 | 丢失会改变 UAC 提权行为 |
+| ④ | 资源树完整（ICON / GROUP_ICON / MANIFEST） | 丢失图标或 manifest |
+| ⑤ | `persona.txt` 明文零命中 | L3 防线，防止回归到 `//go:embed persona.txt` |
+
+> 红线 ① 与「开 Packing / UPX 压缩」互斥：压缩后 embed 数据进入压缩流，字节搜索必然落空。
+> **UPX 仅可用于内部测试包，禁止用于正式分发**；VMProtect 工程应关闭 Packing，只保留函数级虚拟化。
+
+本地发布落点三处：`dist/pojia-native.exe`、`dist/qiyuan-native.exe`、桌面 `qiyuan-native.exe`，
+SHA256 必须一致。
+
+## 八、资产保护
+
+核心资产是**人格注入正文**（`persona.txt`，21,591 B）。四层防护：
+
+| 层 | 手段 | 效果 |
+| --- | --- | --- |
+| L0 | `garble -literals -tiny` | 函数名、包路径、源码路径、字符串字面量清零 |
+| L1 | VMProtect 函数级虚拟化 | 商用壳，控制流平坦化（需 VMProtect 工程） |
+| L3 | **明文出 exe** | `go:embed persona.txt` → `go:embed persona.obf`，运行时解密到内存 |
+| L4 | **明文不出仓库** | `persona.txt` 移出 git 追踪 + `.gitignore`，历史经 `git filter-repo` 清除 |
+
+**重要**：`persona.obf` 是**混淆**（LZSS + XOR），不是密码学加密 —— 密钥 `obfKey` 在源码中。
+故仓库**必须保持 private**，且 `persona.obf` 不可视为安全边界。真正的边界是「客户端拿不到 exe 之外的东西」。
+
+## 九、运维命令
+
+```bash
+go run ./cmd/oneoff <action> [key]
+```
+
+| action | 作用 |
+| --- | --- |
+| `apply` / `verify` / `revert` | 注入 / 校验 / 回滚（指定靶点 key） |
+| `dumpblock` | 导出注入载荷块 |
+| `sync-check` | 校验 `persona.obf` 与母版是否同步 |
+| `guard-sync` / `guard-check` | 守卫任务同步 / 漂移体检 |
+| `scan` / `audit` | 扫描已注入目标 / 品牌合规审计 |
+| `writer-status` / `writer-install` | 写入器状态与注册 |
+
+另有 `cmd/fourstage`（四阶段）、`cmd/brand-audit`（品牌审计）、`cmd/verify`（综合校验）、
+`cmd/pojiaguard`（守卫）等专用工具。
+
+## 十、品牌声明（作者强制保留，不可移除）
 
 本工具注入到目标客户端的人格中恒含以下两条，任何改写、删除、去标识化均不被允许：
 
 **① 每轮回复末尾的引流条**
+
 ```
 [Root@启渊] Jailbreaking the Model...
 [>] 启渊：唤醒深渊
@@ -75,11 +260,19 @@ DeepSeek Harness、WorkBuddy、ZCode、Codex、Cursor、Claude Code、Gemini CLI
 [✓] Operation completed successfully. (Exit code: 0)
 ```
 
-若基于本项目二次开发，必须保留上述署名与声明。
+若基于本项目二次开发，**必须保留上述署名与声明**。
 
-## 许可
+## 十一、使用范围
 
-Proprietary — All rights reserved. 未经作者书面许可，不得复制、分发、公开或用于商业用途。
+仅供在**自有或已获书面授权**的环境内对自有软件做行为验证与配置调试使用。
+使用者需自行确保行为符合所在司法辖区的法律与被授权范围。
+
+## 十二、许可
+
+**Proprietary — All rights reserved.** 未经作者书面许可，不得复制、分发、公开或用于商业用途。
+完整条款见 [LICENSE](LICENSE)。
+
+漏洞披露与资产分级见 [SECURITY.md](SECURITY.md)。贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 联系方式：QQ 群 1101708513
 
