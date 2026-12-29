@@ -1,0 +1,12 @@
+# 代码所有者 —— 本仓库仅含文档与工具，涉及发布链路的路径由维护者评审。
+# 默认全仓库由维护者所有。
+
+*                    @bjtintin1986
+
+# 发布链路与资产纪律
+/scripts/verify_artifact.py   @bjtintin1986
+/.github/workflows/           @bjtintin1986
+/.github/ISSUE_TEMPLATE/      @bjtintin1986
+/README.md                    @bjtintin1986
+/SECURITY.md                  @bjtintin1986
+/LICENSE                       @bjtintin1986

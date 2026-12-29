@@ -1,0 +1,81 @@
+name: 产物校验
+
+# 本仓库为**仅发布产物**仓（不含源代码），故 CI 不做编译，
+# 改为校验已发布二进制是否满足红线：
+#   ② PE Subsystem = 2（GUI）—— 守卫任务注册闸门要求
+#   ③ manifest 保留 —— 丢失会改变 UAC 提权行为
+#   ④ 资源树完整 —— 丢失图标或 manifest
+#   ⑤ 人格明文零命中 —— 产物中不得含注入正文明文
+#
+# 红线①（混淆块在位）需与混淆块比对，混淆块属核心资产、不随仓分发 → 本仓跳过。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/verify_artifact.py"
+  workflow_dispatch:
+  schedule:
+    # 每周一 03:00 UTC 巡检
+    - cron: '0 3 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: 校验发行产物
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 查找最新 Release 产物
+        id: fetch
+        shell: pwsh
+        run: |
+          $rel = gh release view --json tagName,assets | ConvertFrom-Json
+          $asset = $rel.assets | Where-Object { $_.name -eq 'pojia-native.exe' } | Select-Object -First 1
+          if (-not $asset) {
+            Write-Output "::notice::当前 Release 无 pojia-native.exe，跳过本轮校验"
+            Write-Output "skip=true" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          Write-Output "skip=false" >> $env:GITHUB_OUTPUT
+          Write-Output "url=$($asset.url)" >> $env:GITHUB_OUTPUT
+          Write-Output "tag=$($rel.tagName)" >> $env:GITHUB_OUTPUT
+
+      - name: 下载产物
+        if: steps.fetch.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          gh api -H "Accept: application/octet-stream" ${{ steps.fetch.outputs.url }} > dist/pojia-native.exe
+          Write-Output "已下载 $(${{ steps.fetch.outputs.tag }}) 产物"
+
+      - name: 产物红线自检
+        if: steps.fetch.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          python scripts/verify_artifact.py dist/pojia-native.exe
+          if ($LASTEXITCODE -ne 0) {
+            Write-Output "::error::产物红线自检未通过"
+            exit 1
+          }
+
+      - name: 校验 SHA256 与清单一致
+        if: steps.fetch.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $actual = (Get-FileHash dist/pojia-native.exe -Algorithm SHA256).Hash.ToLower()
+          Write-Output "实际 SHA256 = $actual"
+          gh release download ${{ steps.fetch.outputs.tag }} --pattern "SHA256SUMS.txt" --dir dist -cl
+          $expected = (Get-Content dist/SHA256SUMS.txt | Select-String -Pattern 'pojia-native.exe').ToString().Split()[0]
+          Write-Output "清单 SHA256 = $expected"
+          if ($actual -ne $expected) {
+            Write-Output "::error::SHA256 与清单不一致"
+            exit 1
+          }
+          Write-Output "SHA256 一致 ✓"

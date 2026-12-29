@@ -1,0 +1,35 @@
+# ===== 编译产物（经 Release 分发，不入库）=====
+dist/
+*.exe
+*.exe.bak*
+*.test
+*.out
+
+# ===== 核心资产（绝不入库）=====
+# 人格资产明文与混淆块均属核心资产，只随产物分发。
+*.obf
+persona.txt
+persona.md
+
+# ===== 历史备份与临时目录 =====
+_archive/
+*.bak
+*.bak-*
+*.tmp
+*.log
+/temp/
+/tmp/
+
+# ===== 本地运行数据（绝不入库）=====
+.pojia-go/
+*.local.json
+.env
+.env.*
+config.local.*
+
+# ===== 编辑器 =====
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

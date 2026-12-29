@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # 本仓库无 go.mod（不含源代码），故不配置 gomod 生态。
+  # 只跟踪 GitHub Actions 自身的版本更新。
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "ci"
+    reviewers:
+      - bjtintin1986
