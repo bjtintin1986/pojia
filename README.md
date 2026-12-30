@@ -37,13 +37,13 @@
 
 ## 一、直接下载
 
-### v1.3.2（当前版）
+### v1.3.3（当前版）
 
 **下载页**：<https://github.com/bjtintin1986/pojia/releases/latest>
 
 | 文件 | 说明 |
 |---|---|
-| `pojia-native.exe` | 主程序，单文件，41.8 MB，无需安装 |
+| `pojia-native.exe` | 主程序，单文件，41.6 MB，无需安装 |
 | `SHA256SUMS.txt` | 校验和清单 |
 
 **校验完整性**（PowerShell）：
@@ -52,7 +52,7 @@
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-期望值：`ee297c15ec921bb1a9a8938703b63a084776a6b09fe156d22b74a6156ffc4a22`
+期望值：`f199c2e78a6c74558c3b4499b641b05cde815a0e0dd5307488f76596d934f2b4`
 
 ## 二、这是什么
 
