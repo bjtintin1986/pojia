@@ -39,7 +39,12 @@
 
 ### v1.5.0（当前版）
 
-**下载页**：<https://github.com/bjtintin1986/pojia/releases/latest>
+**下载页（GitHub）**：<https://github.com/bjtintin1986/pojia/releases/latest>
+
+**国内镜像（优先）**：<https://gitcode.com/tintin1986/pojia>
+
+直链（国内，约 41.1 MB）：<https://raw.gitcode.com/tintin1986/pojia/blobs/695a34da64441124ec38b5e837d4d6d761758204/qiyuan-native.exe>
+（即 `qiyuan-native.exe`，与 `pojia-native.exe` 同一文件、同一 SHA256）
 
 | 文件 | 说明 |
 |---|---|
