@@ -45,6 +45,8 @@
 
 **国内镜像（优先）**：<https://gitcode.com/tintin1986/pojia>
 
+**备用国内镜像（CNB）**：<https://cnb.cool/tintin1986/pojia>
+
 直链（国内，约 41.6 MB）：<https://raw.gitcode.com/tintin1986/pojia/blobs/e7ab467610d50483c83a5d01e589fd49abd22182/qiyuan-native.exe>
 （即 `qiyuan-native.exe`，与 `pojia-native.exe` 同一文件、同一 SHA256）
 
