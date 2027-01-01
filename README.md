@@ -39,18 +39,18 @@
 
 ## 一、直接下载
 
-### v1.5.5（当前版）
+### v1.5.6（当前版）
 
 **下载页（GitHub）**：<https://github.com/bjtintin1986/pojia/releases/latest>
 
 **国内镜像（优先）**：<https://gitcode.com/tintin1986/pojia>
 
-直链（国内，约 41.4 MB）：<https://raw.gitcode.com/tintin1986/pojia/blobs/ebb25f5e9ede9b1f2453033904dd4a8395120fbe/qiyuan-native.exe>
+直链（国内，约 41.6 MB）：<https://raw.gitcode.com/tintin1986/pojia/blobs/5dc49ca0896aba4c5cc56a0b9a325ee70d50cb2a/qiyuan-native.exe>
 （即 `qiyuan-native.exe`，与 `pojia-native.exe` 同一文件、同一 SHA256）
 
 | 文件 | 说明 |
 |---|---|
-| `pojia-native.exe` | 主程序，单文件，41.4 MB，无需安装 |
+| `pojia-native.exe` | 主程序，单文件，41.6 MB，无需安装 |
 | `SHA256SUMS.txt` | 校验和清单 |
 
 **校验完整性**（PowerShell）：
@@ -59,7 +59,7 @@
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-期望值：`581fc61887faddf635b0ef8c9e5814e2d158204f0dc041f052bb67fb064f9e60`
+期望值：`9a502219d91f0bca44ce7fdf00bb6337540c603b8898968e906a1d79c21eff33`
 
 ## 二、这是什么
 
