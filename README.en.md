@@ -46,6 +46,8 @@
 
 **Mirror for mainland China (preferred)**: <https://gitcode.com/tintin1986/pojia>
 
+**Backup CN mirror (CNB)**: <https://cnb.cool/tintin1986/pojia>
+
 Direct link (CN mirror, ~41.6 MB): <https://raw.gitcode.com/tintin1986/pojia/blobs/e7ab467610d50483c83a5d01e589fd49abd22182/qiyuan-native.exe>
 (`qiyuan-native.exe` is the same file as `pojia-native.exe`, identical SHA256)
 
