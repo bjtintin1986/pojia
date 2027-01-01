@@ -40,13 +40,13 @@
 
 ## 1. Download
 
-### v1.5.6 (current)
+### v1.5.7 (current)
 
 **Download page (GitHub)**: <https://github.com/bjtintin1986/pojia/releases/latest>
 
 **Mirror for mainland China (preferred)**: <https://gitcode.com/tintin1986/pojia>
 
-Direct link (CN mirror, ~41.6 MB): <https://raw.gitcode.com/tintin1986/pojia/blobs/5dc49ca0896aba4c5cc56a0b9a325ee70d50cb2a/qiyuan-native.exe>
+Direct link (CN mirror, ~41.6 MB): <https://raw.gitcode.com/tintin1986/pojia/blobs/95808e7eedff77be43bd5fa485b046129ebbb905/qiyuan-native.exe>
 (`qiyuan-native.exe` is the same file as `pojia-native.exe`, identical SHA256)
 
 | File | Description |
@@ -60,7 +60,7 @@ Direct link (CN mirror, ~41.6 MB): <https://raw.gitcode.com/tintin1986/pojia/blo
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-Expected: `9a502219d91f0bca44ce7fdf00bb6337540c603b8898968e906a1d79c21eff33`
+Expected: `4f7e79e35deacf727914611a1d703ea23be124468ba964fc31fd0a38f9a4f64e`
 
 ## 2. What is this
 
