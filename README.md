@@ -6,6 +6,8 @@
 [![Go](https://img.shields.io/badge/go-1.27%2B-blue.svg)](go.mod)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey.svg)](https://learn.microsoft.com/windows/)
 
+**语言**：[简体中文](README.md) · [English](README.en.md)
+
 > Windows 原生桌面工具（Go 单文件分发），面向 18 个 AI 客户端靶点做人格注入与运行时守卫。
 > 本仓库为**闭源私有仓库**，版权归作者所有。
 
