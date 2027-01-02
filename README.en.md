@@ -64,6 +64,26 @@ Direct link (CN mirror, ~41.5 MB): <https://raw.gitcode.com/tintin1986/pojia/blo
 
 Expected: `ecaddcf0bbda8900aed51cd45153dc30021f7acac19c7dd6a12e320692f130a6`
 
+### Latest changes (v1.5.10 · 2027-01-02)
+
+- **Fix**: right-clicking the tray icon and choosing Exit no longer leaves a windowless zombie process.
+  `wmAppExit` used to only call `DestroyWindow`, while the main message pump exits its loop only on `wmQuit`,
+  so the process stayed alive holding the single-instance mutex — relaunching only showed "already running".
+  It now calls `PostQuitMessage(0)`, so the process really exits and releases the lock immediately.
+- **Improvement**: single-instance startup now waits up to 3 seconds — if the old instance is just exiting or
+  still building its window, the new process takes over / activates the existing window instead of showing
+  "already running" right away.
+
+### Changelog
+
+| Version | Date | Highlights |
+|---|---|---|
+| v1.5.10 | 2027-01-02 | Tray exit left a zombie process ("already running" loop) — fixed; 3s grace for single-instance startup |
+| v1.5.9 | 2027-01-02 | WorkBuddy regression: retired versions (`.stub`) now rank last, injection no longer hits the old 5.14.2 |
+| v1.5.8 | 2027-01-01 | WorkBuddy root detection prefers fixed candidates (12s cap no longer truncates discovery); auto-create MEMORY.md |
+| v1.5.7 | 2026-12-31 | Standard-geometry icon (small DIB + 256 PNG) |
+| v1.5.6 | 2026-12-30 | Hardened injection & verification (content-feature based coverage of multi-mode policy templates) |
+
 ## 2. What is this
 
 Qiyuan pojia is a **desktop persona-injection and runtime-guard tool**. It does two things:
