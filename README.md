@@ -39,7 +39,7 @@
 
 ## 一、直接下载
 
-### v1.5.10（当前版）
+### v1.5.10（最新版）
 
 **下载页（GitHub）**：<https://github.com/bjtintin1986/pojia/releases/latest>
 
@@ -70,6 +70,36 @@
   现在补 `PostQuitMessage(0)`，进程真正退出、锁立即释放。
 - **改进**：单实例启动增加 3 秒宽限——旧实例刚退出或还在建窗时，新进程会自动接管 / 把旧窗口拉到前台，
   不再立刻弹「已在运行中」。
+
+### 历史版本
+
+旧版全部保留，随时可回退。每个版本都带 `pojia-native.exe` 与 `SHA256SUMS.txt`：
+
+| 版本 | 日期 | 下载 |
+|---|---|---|
+| v1.5.10 | 2027-01-02 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.10) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.9 | 2027-01-02 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.9) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.8 | 2027-01-01 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.8) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.7 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.7) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.6 | 2026-12-30 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.6) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.5 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.5) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.4 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.4) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.3 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.3) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.2 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.2) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.1 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.1) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.5.0 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.0) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.4.1 | 2026-12-30 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.4.1) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.4.0 | 2026-12-30 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.4.0) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.3.3 | 2026-12-30 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.3.3) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.3.2 | 2026-12-29 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.3.2) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.2.1 | 2026-12-29 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.2.1) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+| v1.1 | 2026-12-29 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.1) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
+
+- 全部发行版（GitHub）：<https://github.com/bjtintin1986/pojia/releases>
+- 全部发行版（GitCode）：<https://gitcode.com/tintin1986/pojia/releases>
+- 全部发行版（CNB）：<https://cnb.cool/tintin1986/pojia/-/releases>
+
+> 程序内会向 `jb.hubgeek.top` 查最新版本并做强制更新提示；历史版本仅用于回退/对照，不建议长期使用。
 
 ### 历史更新
 
