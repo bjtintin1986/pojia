@@ -40,7 +40,7 @@
 
 ## 1. Download
 
-### v1.5.10 (current)
+### v1.5.11 (current)
 
 **Download page (GitHub)**: <https://github.com/bjtintin1986/pojia/releases/latest>
 
@@ -48,12 +48,12 @@
 
 **Backup CN mirror (CNB)**: <https://cnb.cool/tintin1986/pojia>
 
-Direct link (CN mirror, ~41.5 MB): <https://raw.gitcode.com/tintin1986/pojia/blobs/f97fa2b770c594c0c2c6228af85c965cdd6d426d/qiyuan-native.exe>
+Direct link (CN mirror, ~41.7 MB): <https://raw.gitcode.com/tintin1986/pojia/blobs/5cf0b8bbae604dab827832b1f58cf0714ce19045/qiyuan-native.exe>
 (`qiyuan-native.exe` is the same file as `pojia-native.exe`, identical SHA256)
 
 | File | Description |
 |---|---|
-| `pojia-native.exe` | Main program, single file, 41.5 MB, no installation needed |
+| `pojia-native.exe` | Main program, single file, 41.7 MB, no installation needed |
 | `SHA256SUMS.txt` | Checksum list |
 
 **Verify integrity** (PowerShell):
@@ -62,70 +62,17 @@ Direct link (CN mirror, ~41.5 MB): <https://raw.gitcode.com/tintin1986/pojia/blo
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-Expected: `ecaddcf0bbda8900aed51cd45153dc30021f7acac19c7dd6a12e320692f130a6`
+Expected: `9e4e26e34b9f982479da35f757f6c37cef8b53da260b6c8529d47a623025a35b`
 
-### Latest changes (v1.5.10 · 2027-01-02)
+### Latest changes (v1.5.11 · 2027-01-02)
 
-- **Fix**: right-clicking the tray icon and choosing Exit no longer leaves a windowless zombie process.
-  `wmAppExit` used to only call `DestroyWindow`, while the main message pump exits its loop only on `wmQuit`,
-  so the process stayed alive holding the single-instance mutex — relaunching only showed "already running".
-  It now calls `PostQuitMessage(0)`, so the process really exits and releases the lock immediately.
-- **Improvement**: single-instance startup now waits up to 3 seconds — if the old instance is just exiting or
-  still building its window, the new process takes over / activates the existing window instead of showing
-  "already running" right away.
-
-### Changelog
-
-| Version | Date | Highlights |
-|---|---|---|
-| v1.5.10 | 2027-01-02 | Tray exit left a zombie process ("already running" loop) — fixed; 3s grace for single-instance startup |
-| v1.5.9 | 2027-01-02 | WorkBuddy regression: retired versions (`.stub`) now rank last, injection no longer hits the old 5.14.2 |
-| v1.5.8 | 2027-01-01 | WorkBuddy root detection prefers fixed candidates (12s cap no longer truncates discovery); auto-create MEMORY.md |
-| v1.5.7 | 2026-12-31 | Standard-geometry icon (small DIB + 256 PNG) |
-| v1.5.6 | 2026-12-30 | Hardened injection & verification (content-feature based coverage of multi-mode policy templates) |
-
-## 2. What is this
-
-Qiyuan pojia is a **desktop persona-injection and runtime-guard tool**. It does two things:
-
-1. **On-disk persona layer** — writes the brand persona into each AI client's rule / prompt files
-   (idempotent, strip-then-append, pristine backup kept).
-2. **Runtime guard layer** — a scheduled task plus a guard process that re-applies the injection
-   after a client upgrades or self-heals.
-
-It also ships a four-stage enhancement set (guard / sandbox / mirror / sync guard), a built-in skill
-library, command-gate unlocking, environment auto-repair, a license gate and forced updates.
-
-Single-file exe, zero external runtime dependencies, double-click to run.
-
-## 3. Overview
-
-### The problem
-
-Every AI client (Claude Code, Codex, Cursor, …) keeps its rule files and prompt files somewhere
-different, in a different format, and a client upgrade overwrites or self-heals them. Maintaining a
-persona injection by hand means one path set and one newline variant per client, re-applied after
-every upgrade.
-
-pojia turns that into a product:
-
-| Concern | How pojia handles it |
-| --- | --- |
-| **Idempotency** | Marker blocks, strip-then-append, repeated runs converge with no duplicated text |
-| **Pristine backup** | Original file is stripped and kept as `.pojia.bak`; one-click `Revert` rolls back |
-| **Many clients** | 18 targets built in, each with its own path rules, file format and newline variant (`br` / `p` / `space` / `bs` / `plain`) |
-| **Client self-healing** | Scheduled-task guard re-applies after an upgrade or overwrite, unattended |
-| **Safety gates** | `node --check` syntax validation, asar in-use detection, JSON escaping — never corrupt a target file |
-| **Two layers** | On-disk persona layer plus runtime guard; if the primary injection is wiped, the mirror layer (`POJIA-PROMPT-START/END`) still holds |
-| **Licensing** | Card-key activation with heartbeat renewal (RSA signature, device binding, offline grace) |
-| **Observability** | Tri-state GUI (ready / running / failed), log rotation, four-stage overview |
-
-### UI
-
-A GDI-drawn Windows GUI with zero Win32 controls (`cmd/pojia-native`, 11k+ lines):
-
-- **Overview** — four-stage summary, guard task status, injection target list
-- **Persona workshop** — role and scope are editable, everything else is compile-time read-only
+- **Injection now covers both old and new client versions**: WorkBuddy >=5.12 keeps its payload in
+  `versions/<ver>/`, and upgrades/downgrades leave several version folders side by side
+  (e.g. 5.13.2 and 5.14.2). Only the first version root used to be handled, so the other version's
+  templates / product.json were never injected. `wbAllRoots()` now expands every installed version root:
+  policy-template injection and verification, `product.json` (L2), sandbox `tsbx_rules.json` and config
+  anchor, revert, variant rewriting and the ledger fingerprint all run per version; verification reports
+  incomplete if any version is missing a marker.
 - **License** — card-key activation and device binding state
 - **Log** — scrolling log with rotation
 
