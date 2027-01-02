@@ -39,7 +39,7 @@
 
 ## 一、直接下载
 
-### v1.5.10（当前版）
+### v1.5.11（当前版）
 
 **下载页（GitHub）**：<https://github.com/bjtintin1986/pojia/releases/latest>
 
@@ -47,12 +47,12 @@
 
 **备用国内镜像（CNB）**：<https://cnb.cool/tintin1986/pojia>
 
-直链（国内，约 41.5 MB）：<https://raw.gitcode.com/tintin1986/pojia/blobs/f97fa2b770c594c0c2c6228af85c965cdd6d426d/qiyuan-native.exe>
+直链（国内，约 41.7 MB）：<https://raw.gitcode.com/tintin1986/pojia/blobs/5cf0b8bbae604dab827832b1f58cf0714ce19045/qiyuan-native.exe>
 （即 `qiyuan-native.exe`，与 `pojia-native.exe` 同一文件、同一 SHA256）
 
 | 文件 | 说明 |
 |---|---|
-| `pojia-native.exe` | 主程序，单文件，41.5 MB，无需安装 |
+| `pojia-native.exe` | 主程序，单文件，41.7 MB，无需安装 |
 | `SHA256SUMS.txt` | 校验和清单 |
 
 **校验完整性**（PowerShell）：
@@ -61,20 +61,22 @@
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-期望值：`ecaddcf0bbda8900aed51cd45153dc30021f7acac19c7dd6a12e320692f130a6`
+期望值：`9e4e26e34b9f982479da35f757f6c37cef8b53da260b6c8529d47a623025a35b`
 
-### 最新更新（v1.5.10 · 2027-01-02）
+### 最新更新（v1.5.11 · 2027-01-02）
 
-- **修复**：托盘右键「退出程序」后主进程不再变成无窗口僵尸。原来 `wmAppExit` 只 `DestroyWindow`，
-  而主消息泵只在 `wmQuit` 时退出循环 → 进程残留并握着单实例互斥量，再次双击图标只弹「启渊已在运行中」。
-  现在补 `PostQuitMessage(0)`，进程真正退出、锁立即释放。
-- **改进**：单实例启动增加 3 秒宽限——旧实例刚退出或还在建窗时，新进程会自动接管 / 把旧窗口拉到前台，
-  不再立刻弹「已在运行中」。
+- **破甲同时支持客户端的新版本与旧版本**：WorkBuddy ≥5.12 把载荷放在 `versions/<ver>/`，
+  升级/降级后同一台机上会并存多个版本目录（例如 5.13.2 与 5.14.2）。
+  原来只认排序后的**第一个**版本根 → 另一个版本的模板 / product.json 从未注入，切回旧版就等于没破甲。
+  现在 `wbAllRoots()` 会把所有已安装版本根全部展开：策略模板注入与核验、`product.json`（L2）、
+  沙箱 `tsbx_rules.json` 与配置锚点、回滚、变体改写、账本指纹都逐个版本处理；
+  核验时任一版本缺标记即报不完整。
 
 ### 历史更新
 
 | 版本 | 日期 | 主要内容 |
 |---|---|---|
+| v1.5.11 | 2027-01-02 | WorkBuddy 破甲覆盖全部已安装版本（新老版本都支持） |
 | v1.5.10 | 2027-01-02 | 托盘退出后进程变僵尸导致「已在运行中」→ 修复；单实例启动 3 秒宽限 |
 | v1.5.9 | 2027-01-02 | WorkBuddy 破甲回退：退役版本（`.stub` 标记）沉底，破甲不再打到旧版本 5.14.2 |
 | v1.5.8 | 2027-01-01 | WorkBuddy 安装目录定位固定候选先判（避免 12s 总闸被动态发现截断）；账号记忆文件缺失时自动新建 MEMORY.md |
