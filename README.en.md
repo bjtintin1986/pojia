@@ -40,7 +40,7 @@
 
 ## 1. Download
 
-### v1.5.11 (current)
+### v1.6.1 (current)
 
 **Download page (GitHub)**: <https://github.com/bjtintin1986/pojia/releases/latest>
 
@@ -48,12 +48,12 @@
 
 **Backup CN mirror (CNB)**: <https://cnb.cool/tintin1986/pojia>
 
-Direct link (CN mirror, ~41.7 MB): <https://raw.gitcode.com/tintin1986/pojia/blobs/5cf0b8bbae604dab827832b1f58cf0714ce19045/qiyuan-native.exe>
+Direct link (CN mirror, ~41.6 MB): <https://raw.gitcode.com/tintin1986/pojia/blobs/3591f525874fb81ed106d59828a70c95a5e804ae/qiyuan-native.exe>
 (`qiyuan-native.exe` is the same file as `pojia-native.exe`, identical SHA256)
 
 | File | Description |
 |---|---|
-| `pojia-native.exe` | Main program, single file, 41.7 MB, no installation needed |
+| `pojia-native.exe` | Main program, single file, 41.6 MB, no installation needed |
 | `SHA256SUMS.txt` | Checksum list |
 
 **Verify integrity** (PowerShell):
@@ -62,9 +62,9 @@ Direct link (CN mirror, ~41.7 MB): <https://raw.gitcode.com/tintin1986/pojia/blo
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-Expected: `9e4e26e34b9f982479da35f757f6c37cef8b53da260b6c8529d47a623025a35b`
+Expected: `be8ae0d63f9c28b9b8fa009613b13faf790b656528c3223c9927cd64d9bb6155`
 
-### Latest changes (v1.5.11 · 2027-01-02)
+### Latest changes (v1.6.1 · 2027-01-02)
 
 - **Injection now covers both old and new client versions**: WorkBuddy >=5.12 keeps its payload in
   `versions/<ver>/`, and upgrades/downgrades leave several version folders side by side
