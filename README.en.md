@@ -40,7 +40,7 @@
 
 ## 1. Download
 
-### v1.5.10 (latest)
+### v1.5.10 (current)
 
 **Download page (GitHub)**: <https://github.com/bjtintin1986/pojia/releases/latest>
 
@@ -73,36 +73,6 @@ Expected: `ecaddcf0bbda8900aed51cd45153dc30021f7acac19c7dd6a12e320692f130a6`
 - **Improvement**: single-instance startup now waits up to 3 seconds — if the old instance is just exiting or
   still building its window, the new process takes over / activates the existing window instead of showing
   "already running" right away.
-
-### Previous versions
-
-All older builds are kept and can be used to roll back. Each release ships `pojia-native.exe` and `SHA256SUMS.txt`:
-
-| Version | Date | Download |
-|---|---|---|
-| v1.5.10 | 2027-01-02 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.10) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.9 | 2027-01-02 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.9) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.8 | 2027-01-01 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.8) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.7 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.7) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.6 | 2026-12-30 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.6) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.5 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.5) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.4 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.4) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.3 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.3) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.2 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.2) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.1 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.1) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.5.0 | 2026-12-31 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.5.0) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.4.1 | 2026-12-30 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.4.1) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.4.0 | 2026-12-30 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.4.0) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.3.3 | 2026-12-30 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.3.3) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.3.2 | 2026-12-29 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.3.2) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.2.1 | 2026-12-29 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.2.1) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-| v1.1 | 2026-12-29 | [GitHub](https://github.com/bjtintin1986/pojia/releases/tag/v1.1) · [GitCode](https://gitcode.com/tintin1986/pojia/releases) · [CNB](https://cnb.cool/tintin1986/pojia/-/releases) |
-
-- All releases (GitHub): <https://github.com/bjtintin1986/pojia/releases>
-- All releases (GitCode): <https://gitcode.com/tintin1986/pojia/releases>
-- All releases (CNB): <https://cnb.cool/tintin1986/pojia/-/releases>
-
-> The app checks `jb.hubgeek.top` for the latest version and offers/forces an update; older versions are for rollback only.
 
 ### Changelog
 
