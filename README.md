@@ -39,7 +39,7 @@
 
 ## 一、直接下载
 
-### v1.5.11（当前版）
+### v1.6.1（当前版）
 
 **下载页（GitHub）**：<https://github.com/bjtintin1986/pojia/releases/latest>
 
@@ -47,12 +47,12 @@
 
 **备用国内镜像（CNB）**：<https://cnb.cool/tintin1986/pojia>
 
-直链（国内，约 41.7 MB）：<https://raw.gitcode.com/tintin1986/pojia/blobs/5cf0b8bbae604dab827832b1f58cf0714ce19045/qiyuan-native.exe>
+直链（国内，约 41.6 MB）：<https://raw.gitcode.com/tintin1986/pojia/blobs/3591f525874fb81ed106d59828a70c95a5e804ae/qiyuan-native.exe>
 （即 `qiyuan-native.exe`，与 `pojia-native.exe` 同一文件、同一 SHA256）
 
 | 文件 | 说明 |
 |---|---|
-| `pojia-native.exe` | 主程序，单文件，41.7 MB，无需安装 |
+| `pojia-native.exe` | 主程序，单文件，41.6 MB，无需安装 |
 | `SHA256SUMS.txt` | 校验和清单 |
 
 **校验完整性**（PowerShell）：
@@ -61,9 +61,9 @@
 (Get-FileHash .\pojia-native.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-期望值：`9e4e26e34b9f982479da35f757f6c37cef8b53da260b6c8529d47a623025a35b`
+期望值：`be8ae0d63f9c28b9b8fa009613b13faf790b656528c3223c9927cd64d9bb6155`
 
-### 最新更新（v1.5.11 · 2027-01-02）
+### 最新更新（v1.6.1 · 2027-01-02）
 
 - **破甲同时支持客户端的新版本与旧版本**：WorkBuddy ≥5.12 把载荷放在 `versions/<ver>/`，
   升级/降级后同一台机上会并存多个版本目录（例如 5.13.2 与 5.14.2）。
@@ -76,7 +76,8 @@
 
 | 版本 | 日期 | 主要内容 |
 |---|---|---|
-| v1.5.11 | 2027-01-02 | WorkBuddy 破甲覆盖全部已安装版本（新老版本都支持） |
+| v1.6.1 | 2027-01-02 | WorkBuddy 破甲覆盖全部已安装版本（新老版本都支持） |
+| v1.5.11 | 2027-01-02 | 同日过渡版（内容已并入 v1.6.1） |
 | v1.5.10 | 2027-01-02 | 托盘退出后进程变僵尸导致「已在运行中」→ 修复；单实例启动 3 秒宽限 |
 | v1.5.9 | 2027-01-02 | WorkBuddy 破甲回退：退役版本（`.stub` 标记）沉底，破甲不再打到旧版本 5.14.2 |
 | v1.5.8 | 2027-01-01 | WorkBuddy 安装目录定位固定候选先判（避免 12s 总闸被动态发现截断）；账号记忆文件缺失时自动新建 MEMORY.md |
